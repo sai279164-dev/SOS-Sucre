@@ -1,4 +1,4 @@
-# SOS-Sucre<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -11,11 +11,13 @@
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       min-height: 100vh; text-align: center;
     }
-    .header { width: 100%; max-width: 400px; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 18px; border-radius: 16px; }
+    .header { width: 100%; max-width: 400px; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 16px; gap: 10px; }
+    .stats-group { display: flex; gap: 16px; }
     .stat { text-align: left; }
-    .stat-label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; }
-    .stat-val { font-size: 1.3rem; font-weight: 800; color: #4ade80; }
-    .niveau-badge { background: #3b82f6; color: white; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+    .stat-label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; }
+    .stat-val { font-size: 1.25rem; font-weight: 800; color: #4ade80; }
+    .stat-val.marche { color: #38bdf8; }
+    .niveau-badge { background: #3b82f6; color: white; padding: 6px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; white-space: nowrap; }
 
     .main-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 16px; margin: 12px 0; }
     .btn-sos {
@@ -78,11 +80,17 @@
 <body>
 
   <div class="header">
-    <div class="stat">
-      <div class="stat-label">Envies vaincues</div>
-      <div class="stat-val" id="compteur">0</div>
+    <div class="stats-group">
+      <div class="stat">
+        <div class="stat-label">Victoires</div>
+        <div class="stat-val" id="compteur">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Marche</div>
+        <div class="stat-val marche"><span id="compteurMarche">0</span> min</div>
+      </div>
     </div>
-    <div class="niveau-badge" id="niveau">Niveau 1 : Débutant</div>
+    <div class="niveau-badge" id="niveau">Niv. 1 : Débutant</div>
   </div>
 
   <div class="main-zone">
@@ -172,6 +180,8 @@
     ];
 
     let victoires = parseInt(localStorage.getItem('victoiresSucre')) || 0;
+    let minutesMarcheTotal = parseInt(localStorage.getItem('minutesMarcheSucre')) || 0;
+    let minutesEnCours = 0;
     let intervalle;
     let intervalleResp;
     let scoreJeu = 0;
@@ -179,10 +189,11 @@
 
     function majAffichageStats() {
       document.getElementById('compteur').innerText = victoires;
-      let niv = "Niveau 1 : Débutant";
-      if (victoires >= 5) niv = "Niveau 2 : Résistant";
-      if (victoires >= 15) niv = "Niveau 3 : Guerrier";
-      if (victoires >= 30) niv = "Niveau 4 : Maître du Sucre";
+      document.getElementById('compteurMarche').innerText = minutesMarcheTotal;
+      let niv = "Niv. 1 : Débutant";
+      if (victoires >= 5) niv = "Niv. 2 : Résistant";
+      if (victoires >= 15) niv = "Niv. 3 : Guerrier";
+      if (victoires >= 30) niv = "Niv. 4 : Maître";
       document.getElementById('niveau').innerText = niv;
     }
 
@@ -202,22 +213,10 @@
     function preparerEcran(tag, titre) {
       clearInterval(intervalle);
       clearInterval(intervalleResp);
+      minutesEnCours = 0;
       document.getElementById('accueilZone').style.display = 'none';
       document.getElementById('carteDefi').style.display = 'block';
       document.getElementById('zoneJeuInteractif').style.display = 'none';
       document.getElementById('zoneQuiz').style.display = 'none';
       document.getElementById('zoneResp').style.display = 'none';
-      document.getElementById('chrono').style.display = 'block';
-      document.getElementById('btnValider').style.display = 'block';
-      document.getElementById('tagDefi').innerText = tag;
-      document.getElementById('texteDefi').innerText = titre;
-      document.getElementById('chrono').classList.remove('fini');
-    }
-
-    function lancerDefi() {
-      const defi = defis[Math.floor(Math.random() * defis.length)];
-      preparerEcran("Défi Express", defi.nom);
-      demarrerChrono(defi.temps);
-    }
-
-    function lancerMarche(minutes) {
+      document.getElementById('chrono').
