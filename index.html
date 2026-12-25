@@ -1,222 +1,77 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SOS Sucre -> Jeux & Sport</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
-    body {
-      margin: 0; padding: 16px; background: #0f172a; color: #f8fafc;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      min-height: 100vh; text-align: center;
-    }
-    .header { width: 100%; max-width: 400px; display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 16px; gap: 10px; }
-    .stats-group { display: flex; gap: 16px; }
-    .stat { text-align: left; }
-    .stat-label { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; }
-    .stat-val { font-size: 1.25rem; font-weight: 800; color: #4ade80; }
-    .stat-val.marche { color: #38bdf8; }
-    .niveau-badge { background: #3b82f6; color: white; padding: 6px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; white-space: nowrap; }
-
-    .main-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 16px; margin: 12px 0; }
-    .btn-sos {
-      background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 50%;
-      width: 170px; height: 170px; font-size: 1.25rem; font-weight: 900; line-height: 1.3;
-      cursor: pointer; box-shadow: 0 15px 35px rgba(239, 68, 68, 0.4);
-    }
-    .btn-sos:active { transform: scale(0.93); }
-
-    .section-box { width: 100%; max-width: 360px; }
-    .section-titre { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; }
-    .grid-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-mode {
-      border: none; padding: 12px 8px; border-radius: 14px; font-size: 0.9rem; font-weight: 700;
-      color: white; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    .btn-mode:active { transform: scale(0.96); }
-    .bg-marche { background: #0284c7; }
-    .bg-jeu1 { background: #8b5cf6; }
-    .bg-jeu2 { background: #d97706; }
-    .bg-jeu3 { background: #ec4899; }
-    .bg-jeu4 { background: #10b981; }
-    .bg-jeu5 { background: #6366f1; grid-column: span 2; }
-
-    .card {
-      display: none; background: #1e293b; padding: 22px 18px; border-radius: 24px;
-      width: 100%; max-width: 360px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid #334155;
-    }
-    .defi-tag { color: #38bdf8; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; }
-    .defi-titre { font-size: 1.35rem; font-weight: 800; margin: 12px 0; color: #facc15; min-height: 3.2rem; display: flex; align-items: center; justify-content: center; }
-    .timer { font-size: 3rem; font-weight: 800; margin: 10px 0; font-variant-numeric: tabular-nums; }
-    .timer.fini { color: #4ade80; }
-
-    .btn-cible {
-      background: #f43f5e; color: white; border: none; border-radius: 50%; width: 120px; height: 120px;
-      font-size: 2.5rem; margin: 8px auto; cursor: pointer; box-shadow: 0 8px 20px rgba(244, 63, 94, 0.4);
-    }
-    .btn-cible:active { transform: scale(0.88); }
-
-    .quiz-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .btn-quiz { background: #334155; color: white; border: 1px solid #475569; padding: 12px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
-    .btn-quiz:active { background: #475569; }
-
-    .cercle-resp {
-      width: 110px; height: 110px; border-radius: 50%; background: rgba(56, 189, 248, 0.2);
-      border: 4px solid #38bdf8; margin: 15px auto; display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 1rem; transition: transform 4s ease-in-out;
-    }
-
-    .btn-valider {
-      background: #22c55e; color: #052e16; border: none; padding: 14px;
-      border-radius: 14px; font-size: 1.1rem; font-weight: 800; width: 100%; cursor: pointer; margin-top: 10px;
-    }
-    .btn-autre {
-      background: transparent; color: #94a3b8; border: none; margin-top: 12px;
-      font-size: 0.9rem; text-decoration: underline; cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SOS Sucre</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;user-select:none}
+body{margin:0;padding:16px;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100vh;text-align:center}
+.top{width:100%;max-width:400px;display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:12px 16px;border-radius:16px}
+.val{font-size:1.3rem;font-weight:800;color:#4ade80}
+.badge{background:#3b82f6;padding:6px 10px;border-radius:20px;font-size:.8rem;font-weight:700}
+.sos{background:#ef4444;color:#fff;border:none;border-radius:50%;width:170px;height:170px;font-size:1.3rem;font-weight:900;box-shadow:0 10px 25px rgba(239,68,68,.5)}
+.box{width:100%;max-width:360px}
+.tit{font-size:.8rem;color:#94a3b8;margin:10px 0 6px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:none;padding:12px;border-radius:12px;font-size:.9rem;font-weight:700;color:#fff}
+.c1{background:#0284c7}.c2{background:#8b5cf6}.c3{background:#d97706}.c4{background:#ec4899}.c5{background:#10b981}.c6{background:#6366f1;grid-column:span 2}
+.card{display:none;background:#1e293b;padding:22px;border-radius:20px;width:100%;max-width:360px}
+.d-tit{font-size:1.4rem;font-weight:800;margin:12px 0;color:#facc15}
+.tm{font-size:3rem;font-weight:800;margin:10px 0}
+.cible{background:#f43f5e;color:#fff;border:none;border-radius:50%;width:110px;height:110px;font-size:2.5rem}
+.qbtn{background:#334155;color:#fff;border:none;padding:12px;border-radius:10px;width:100%;margin-top:8px;font-weight:700}
+.ok{background:#22c55e;color:#052e16;border:none;padding:14px;border-radius:12px;font-size:1.1rem;font-weight:800;width:100%;margin-top:10px}
+.no{background:none;color:#94a3b8;border:none;margin-top:12px;text-decoration:underline}
+</style>
 </head>
 <body>
-
-  <div class="header">
-    <div class="stats-group">
-      <div class="stat">
-        <div class="stat-label">Victoires</div>
-        <div class="stat-val" id="compteur">0</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Marche</div>
-        <div class="stat-val marche"><span id="compteurMarche">0</span> min</div>
-      </div>
-    </div>
-    <div class="niveau-badge" id="niveau">Niv. 1 : Débutant</div>
-  </div>
-
-  <div class="main-zone">
-    <div id="accueilZone" style="display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%;">
-      <button class="btn-sos" onclick="lancerDefi()">
-        J'AI ENVIE<br>DE SUCRE !
-      </button>
-
-      <div class="section-box">
-        <div class="section-titre">Mode Marche</div>
-        <div class="grid-btns">
-          <button class="btn-mode bg-marche" onclick="lancerMarche(5)">🚶 Marche 5 min</button>
-          <button class="btn-mode bg-marche" onclick="lancerMarche(10)">🚶‍♂️ Marche 10 min</button>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-titre">Mini-Jeux Anti-Fringale</div>
-        <div class="grid-btns">
-          <button class="btn-mode bg-jeu1" onclick="lancerRoulette()">🎰 Roulette Sport</button>
-          <button class="btn-mode bg-jeu2" onclick="lancerChasse()">🎨 Marche Couleurs</button>
-          <button class="btn-mode bg-jeu3" onclick="lancerSmashSucre()">🍬 Écrase le Sucre</button>
-          <button class="btn-mode bg-jeu4" onclick="lancerQuiz()">🧠 Quiz Sucre</button>
-          <button class="btn-mode bg-jeu5" onclick="lancerRespiration()">🌬️ Calme Stress (1 min)</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" id="carteDefi">
-      <div class="defi-tag" id="tagDefi">Défi</div>
-      <div class="defi-titre" id="texteDefi">20 Squats</div>
-
-      <div id="zoneJeuInteractif" style="display:none;">
-        <button class="btn-cible" id="btnCible" onclick="taperSucre()">🍩</button>
-        <div style="font-weight:bold; color:#38bdf8;">Score : <span id="scoreSmash">0</span></div>
-      </div>
-
-      <div id="zoneQuiz" class="quiz-btns" style="display:none;"></div>
-
-      <div id="zoneResp" style="display:none;">
-        <div class="cercle-resp" id="cercleResp">Inspire...</div>
-      </div>
-
-      <div class="timer" id="chrono">01:00</div>
-      <button class="btn-valider" id="btnValider" onclick="validerDefi()">C'est fait ! 💪</button>
-      <button class="btn-autre" onclick="annulerDefi()">Retour à l'accueil</button>
-    </div>
-  </div>
-
-  <script>
-    const defis = [
-      { nom: "20 Squats", temps: 60 },
-      { nom: "30 sec de Gainage", temps: 30 },
-      { nom: "15 Pompes", temps: 60 },
-      { nom: "30 Jumping Jacks", temps: 45 },
-      { nom: "45 sec de Chaise au mur", temps: 45 },
-      { nom: "20 Montées de genoux", temps: 40 },
-      { nom: "20 Fentes alternées", temps: 60 }
-    ];
-
-    const couleurs = [
-      { nom: "ROUGE", emoji: "🔴" },
-      { nom: "BLEU", emoji: "🔵" },
-      { nom: "VERT", emoji: "🟢" },
-      { nom: "JAUNE", emoji: "🟡" }
-    ];
-
-    const questionsQuiz = [
-      {
-        q: "Combien de morceaux de sucre contient une canette de soda (33cl) ?",
-        choix: ["3 morceaux", "7 morceaux", "12 morceaux"],
-        bonne: 1,
-        gage: "Fais 15 Squats pour éliminer ce soda !"
-      },
-      {
-        q: "Combien de temps dure une vraie envie de sucre si on ne cède pas ?",
-        choix: ["3 à 5 minutes", "1 heure", "Toute la soirée"],
-        bonne: 0,
-        gage: "Tiens 30 sec en gainage, la vague va passer !"
-      },
-      {
-        q: "Quelle action réduit le pic de sucre juste après un repas ?",
-        choix: ["S'allonger 10 min", "Marcher 10 min", "Boire un jus d'orange"],
-        bonne: 1,
-        gage: "Va marcher 5 minutes dès maintenant !"
-      }
-    ];
-
-    let victoires = parseInt(localStorage.getItem('victoiresSucre')) || 0;
-    let minutesMarcheTotal = parseInt(localStorage.getItem('minutesMarcheSucre')) || 0;
-    let minutesEnCours = 0;
-    let intervalle;
-    let intervalleResp;
-    let scoreJeu = 0;
-    majAffichageStats();
-
-    function majAffichageStats() {
-      document.getElementById('compteur').innerText = victoires;
-      document.getElementById('compteurMarche').innerText = minutesMarcheTotal;
-      let niv = "Niv. 1 : Débutant";
-      if (victoires >= 5) niv = "Niv. 2 : Résistant";
-      if (victoires >= 15) niv = "Niv. 3 : Guerrier";
-      if (victoires >= 30) niv = "Niv. 4 : Maître";
-      document.getElementById('niveau').innerText = niv;
-    }
-
-    function jouerBip() {
-      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.3);
-      } catch (e) {}
-    }
-
-    function preparerEcran(tag, titre) {
-      clearInterval(intervalle);
-      clearInterval(intervalleResp);
-      minutesEnCours = 0;
-      document.getElementById('accueilZone').style.display = 'none';
-      document.getElementById('carteDefi').style.display = 'block';
-      document.getElementById('zoneJeuInteractif').style.display = 'none';
-      document.getElementById('zoneQuiz').style.display = 'none';
-      document.getElementById('zoneResp').style.display = 'none';
-      document.getElementById('chrono').
+<div class="top">
+  <div>Victoires : <span class="val" id="v">0</span></div>
+  <div>Marche : <span class="val" style="color:#38bdf8" id="m">0</span> min</div>
+  <div class="badge" id="n">Niv. 1</div>
+</div>
+<div id="home" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%">
+  <button class="sos" onclick="goDefi()">J'AI ENVIE<br>DE SUCRE !</button>
+  <div class="box"><div class="tit">MARCHE</div><div class="grid">
+    <button class="btn c1" onclick="goMarche(5)">🚶 5 min</button>
+    <button class="btn c1" onclick="goMarche(10)">🚶‍♂️ 10 min</button>
+  </div></div>
+  <div class="box"><div class="tit">MINI-JEUX</div><div class="grid">
+    <button class="btn c2" onclick="goRoulette()">🎰 Roulette</button>
+    <button class="btn c3" onclick="goChasse()">🎨 Couleurs</button>
+    <button class="btn c4" onclick="goSmash()">🍬 Écrase</button>
+    <button class="btn c5" onclick="goQuiz()">🧠 Quiz</button>
+    <button class="btn c6" onclick="goResp()">🌬️ Respiration (1 min)</button>
+  </div></div>
+</div>
+<div class="card" id="card">
+  <div style="color:#38bdf8;font-weight:700" id="tag">DÉFI</div>
+  <div class="d-tit" id="txt">20 Squats</div>
+  <div id="zSmash" style="display:none"><button class="cible" id="cib" onclick="tap()">🍩</button><div>Score : <b id="sc">0</b></div></div>
+  <div id="zQuiz" style="display:none"></div>
+  <div class="tm" id="tm">01:00</div>
+  <button class="ok" id="bOk" onclick="win()">C'est fait ! 💪</button>
+  <button class="no" onclick="back()">Retour</button>
+</div>
+<script>
+const D=[{n:"20 Squats",t:60},{n:"30s Gainage",t:30},{n:"15 Pompes",t:60},{n:"30 Jumping Jacks",t:45},{n:"45s Chaise au mur",t:45}];
+const C=["ROUGE 🔴","BLEU 🔵","VERT 🟢","JAUNE 🟡"];
+const Q=[{q:"Sucres dans un soda (33cl) ?",c:["3","7","12"],b:1,g:"15 Squats !"},{q:"Durée d'une envie de sucre ?",c:["3-5 min","1 heure","Tout le soir"],b:0,g:"30s de gainage !"}];
+let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,mc=0,iv,sc=0;
+function up(){document.getElementById('v').innerText=v;document.getElementById('m').innerText=m;document.getElementById('n').innerText="Niv. "+(Math.floor(v/5)+1);}up();
+function show(tg,tx){clearInterval(iv);mc=0;document.getElementById('home').style.display='none';document.getElementById('card').style.display='block';document.getElementById('zSmash').style.display='none';document.getElementById('zQuiz').style.display='none';document.getElementById('tm').style.display='block';document.getElementById('bOk').style.display='block';document.getElementById('tag').innerText=tg;document.getElementById('txt').innerText=tx;}
+function tmr(s){let r=s;const f=()=>{document.getElementById('tm').innerText=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');};f();iv=setInterval(()=>{if(--r<=0){clearInterval(iv);if(navigator.vibrate)navigator.vibrate(400);}f();},1000);}
+function goDefi(){const d=D[Math.floor(Math.random()*D.length)];show("DÉFI EXPRESS",d.n);tmr(d.t);}
+function goMarche(x){show("BALADE","Marche active ("+x+" min)");mc=x;tmr(x*60);}
+function goRoulette(){show("🎰 ROULETTE","...");document.getElementById('bOk').style.display='none';let k=0;iv=setInterval(()=>{const d=D[Math.floor(Math.random()*D.length)];document.getElementById('txt').innerText=d.n;if(++k>15){clearInterval(iv);document.getElementById('bOk').style.display='block';tmr(d.t);}},90);}
+function goChasse(){show("🎨 CHASSE","Trouve 5 trucs "+C[Math.floor(Math.random()*C.length)]+" en marchant !");mc=5;tmr(300);}
+function goSmash(){sc=0;show("🍬 ÉCRASE !","Tape pendant 10s !");document.getElementById('zSmash').style.display='block';document.getElementById('sc').innerText=0;document.getElementById('bOk').style.display='none';let r=10;document.getElementById('tm').innerText="00:10";iv=setInterval(()=>{r--;document.getElementById('tm').innerText="00:0"+r;if(r<=0){clearInterval(iv);document.getElementById('zSmash').style.display='none';document.getElementById('txt').innerText="Score "+sc+" ! Fais 15 Squats !";document.getElementById('bOk').style.display='block';}},1000);}
+function tap(){document.getElementById('sc').innerText=++sc;}
+function goQuiz(){const x=Q[Math.floor(Math.random()*Q.length)];show("🧠 QUIZ",x.q);document.getElementById('tm').style.display='none';document.getElementById('bOk').style.display='none';const z=document.getElementById('zQuiz');z.innerHTML="";z.style.display='block';x.c.forEach((o,i)=>{const b=document.createElement('button');b.className='qbtn';b.innerText=o;b.onclick=()=>{z.style.display='none';document.getElementById('tm').style.display='block';document.getElementById('bOk').style.display='block';document.getElementById('txt').innerText=i===x.b?"Bravo ! 10 Jumping Jacks !":"Raté ! "+x.g;tmr(45);};z.appendChild(b);});}
+function goResp(){show("🌬️ RESPIRATION","Inspire 4s • Bloque 4s • Expire 4s");tmr(60);}
+function win(){v++;m+=mc;localStorage.setItem('v',v);localStorage.setItem('m',m);up();back();}
+function back(){clearInterval(iv);document.getElementById('card').style.display='none';document.getElementById('home').style.display='flex';}
+</script>
+</body>
+</html>
