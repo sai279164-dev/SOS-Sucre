@@ -44,13 +44,35 @@ body{margin:0;padding:8px 8px 55px;background:#0f172a;color:#fff;display:flex;fl
 <div id="t3" class="tab"><div class="bx w"><div class="ti"><input id="ti" placeholder="To-Do..."><button class="btn" style="background:#22c55e" onclick="at()">+</button></div><ul class="tl" id="tl"></ul></div><div class="bx w"><div class="g7" id="cal"></div></div><button class="btn w" style="background:#2563eb" onclick="shr()">📤 Partager</button><button class="btn w" style="background:#7f1d1d" onclick="rst()">🔄 Remettre à zéro</button></div>
 <div class="cd bx w" id="cd"><div id="tg"></div><div id="tx" style="font-weight:800;margin:6px 0;color:#fde047"></div><div id="zs" style="display:none"><button class="sos" style="width:70px;height:70px" onclick="tp()">🍩</button><div>Score: <b id="sc">0</b></div></div><div id="zq" style="display:none"></div><div class="tm" id="tm"></div><button class="btn w" style="background:#16a34a" id="bo" onclick="wn()">C'est fait ! 💪</button><button class="btn w" style="background:none" id="bn" onclick="bk()">Retour</button></div>
 <div class="nav"><button class="on" id="b1" onclick="tb(1)">⚡ Action</button><button id="b2" onclick="tb(2)">🎮 Jeux</button><button id="b3" onclick="tb(3)">📅 Suivi</button></div><script>
-const $=i=>document.getElementById(i),nw=new Date();
-const D=[{n:"20 Squats",t:60},{n:"30s Gainage",t:30},{n:"15 Pompes",t:60}];
-const S=["15m Tapis + Presse","10m Rameur + Gainage"],C=["ROUGE 🔴","BLEU 🔵","VERT 🟢"];
+const $=i=>document.getElementById(i),nw=new Date(),dt=nw.toDateString();
+const PH=[
+  "⚡ Ce n'est pas toi qui as faim, c'est le sucre qui réclame sa dose. Ne lui obéis pas !",
+  "⚡ 30 secondes en bouche = des heures de fatigue. N'avale pas ce piège !",
+  "⚡ Le sucre te ment : il promet du réconfort mais va juste te voler ton énergie.",
+  "⚡ Si tu cèdes maintenant, tu nourris l'envie de demain. Affame-la aujourd'hui !",
+  "⚡ Ne troque pas ce que tu veux VRAIMENT contre ce que tu veux tout de suite.",
+  "⚡ Coupe le disque rayé : bois un grand verre d'eau et change de pièce !",
+  "⚡ Tu es plus forte qu'un aliment industriel. Reprends le contrôle maintenant !",
+  "⚡ Chaque fois que tu dis NON, l'obsession perd de sa force. Tiens bon !",
+  "⚡ Ton cerveau te joue un tour chimique. Ne te laisse pas manipuler.",
+  "⚡ Manger ce sucre ne résoudra pas ton stress, ça ajoutera de la culpabilité.",
+  "⚡ Respecte ton corps, c'est le seul endroit où tu es obligée de vivre.",
+  "⚡ Dans 10 minutes, tu seras fière d'avoir résisté. Ne gâche pas ça !",
+  "⚡ Des chimistes ont créé ce produit pour te rendre accro. Résiste !",
+  "⚡ C'est juste une pensée, pas un ordre. Tu n'as pas à lui obéir.",
+  "⚡ Attends 5 minutes : si tu n'as pas faim d'une pomme, tu n'as pas faim.",
+  "⚡ Ton énergie vaut plus cher qu'un paquet de gâteaux. Protège-la !",
+  "⚡ Ce n'est pas de la privation, c'est de la libération. Brise tes chaînes !",
+  "⚡ Regarde tes victoires en haut : ne casse pas ta lancée pour 3 bouchées.",
+  "⚡ Ton corps réclame de l'eau et du calme, pas du poison blanc.",
+  "⚡ Qui commande ici : toi ou ton estomac ? Montre qui est le patron !"
+];
+const D=[{n:"20 Squats",t:60},{n:"30s Gainage",t:30},{n:"15 Pompes",t:60}],S=["15m Tapis + Presse","10m Rameur + Gainage"],C=["ROUGE 🔴","BLEU 🔵","VERT 🟢"];
 const Q=[{q:"Sucres dans 1 soda ?",c:["3","7","12"],b:1,g:"15 Squats"},{q:"Durée envie sucre ?",c:["3-5 min","1h","Tout le soir"],b:0,g:"30s gainage"},{q:"Boisson coupe-faim ?",c:["Verre d'eau","Jus","Sirop"],b:0,g:"20 Jumping Jacks"},{q:"Fruit moins sucré ?",c:["Banane","Framboise","Raisin"],b:1,g:"20 Genoux"},{q:"Chocolat moins sucré ?",c:["Lait","Noir 85%","Blanc"],b:1,g:"15 Squats"}];
 const CT=["« Cela semble impossible jusqu'à ce qu'on le fasse. » - Mandela","« Se relever à chaque chute est la vraie gloire. » - Confucius","« Un voyage de mille lieues commence par un pas. » - Lao Tseu","« Avancer comme à vélo pour garder l'équilibre. » - Einstein","« Prends soin de ton corps, ton seul foyer. » - J. Rohn"];
 const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître"];
 let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),mc=0,pt=1,iv,sc=0,ctb=1;
+if(localStorage.getItem('ld')!==dt){td.forEach(t=>t.d=0);localStorage.setItem('ld',dt);}
 $('cj').innerText="🌟 "+CT[nw.getDate()%CT.length];
 function tb(n){ctb=n;document.querySelectorAll('.tab,.nav button').forEach(e=>e.classList.remove('on'));$('t'+n).classList.add('on');$('b'+n).classList.add('on');}
 function up(){$('v').innerText=v;$('m').innerText=m+'m';$('n').innerText="Niv. "+(Math.floor(v/5)+1);$('ec').innerText=`🍬 ${v*5} sucres évités • 💰 ${v*2} € économisés`;$('bl').innerText="🏆 "+BD.slice(0,Math.min(Math.floor(v/5)+1,BD.length)).join(' • ');}up();
@@ -62,7 +84,7 @@ function tT(i){td[i].d=!td[i].d;if(td[i].d){v++;localStorage.setItem('v',v);up()
 function dT(i){td.splice(i,1);rT();}
 function sh(g,x){clearInterval(iv);mc=0;pt=1;$('ct').style.display='none';document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('cd').style.display='block';$('zs').style.display='none';$('zq').style.display='none';$('tm').style.display='block';$('bo').style.display='block';$('bn').style.display='block';$('tg').innerText=g;$('tx').innerText=x;}
 function tm(s){let r=s,f=()=>{$('tm').innerText=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');};f();iv=setInterval(()=>{if(--r<=0)clearInterval(iv);f();},1000);}
-function gd(){const d=D[Math.floor(Math.random()*D.length)];sh("DÉFI",d.n);tm(d.t);}
+function gd(){sh("🛑 STOP SUCRE",PH[Math.floor(Math.random()*PH.length)]);$('zq').innerHTML=`<button class="btn w" style="background:#334155;margin-bottom:6px" onclick="gd()">🔄 Autre phrase choc</button>`;$('zq').style.display='block';tm(180);}
 function gs(){sh("🏋️ SALLE",S[Math.floor(Math.random()*S.length)]);pt=3;tm(1800);}
 function gm(x){sh("MARCHE",x+" min");mc=x;tm(x*60);}
 function gC(){sh("🤍 RATTRAPAGE","Marche 15 min doucement.");mc=15;tm(900);}
@@ -78,5 +100,7 @@ function bk(){clearInterval(iv);$('cd').style.display='none';tb(ctb);}
 function shr(){if(navigator.share)navigator.share({title:'SOS Sucre',url:location.href});else alert(location.href);}
 function rst(){if(confirm("Remettre à zéro ?")){localStorage.clear();location.reload();}}
 </script>
+</body>
+</html>
 </body>
 </html>
