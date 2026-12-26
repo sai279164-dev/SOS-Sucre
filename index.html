@@ -148,4 +148,90 @@ const SOL=[
   "🚶‍♀️ Sors marcher 5 minutes dehors sans prendre de monnaie.",
   "✨ Relis tes badges débloqués dans l'onglet Jeux.",
   "💧 Remplis une grande bouteille d'eau et garde-la collée à toi."
+];  "🌬️ Souffle comme dans une paille pendant 1 minute pour calmer le stress.",
+  "🚶‍♀️ Sors marcher 5 minutes dehors sans prendre de monnaie.",
+  "✨ Relis tes badges débloqués dans l'onglet Jeux.",
+  "💧 Remplis une grande bouteille d'eau et garde-la collée à toi."
 ];
+Utilisez le code avec précaution.
+
+3. Rouvre index.html, place-toi tout en bas après ];, colle le Bloc 3 et enregistre (Commit changes) :
+
+html
+const D=[
+  {n:"20 Squats",t:60},{n:"30s Gainage planche",t:30},{n:"15 Pompes (genoux ou pieds)",t:60},
+  {n:"30 Jumping Jacks",t:45},{n:"20 Fentes alternées",t:60},{n:"40s Chaise contre le mur",t:40},
+  {n:"30 Montées de genoux",t:45},{n:"10 Burpees sans saut",t:60},{n:"30s Gainage latéral",t:30},
+  {n:"15 Dips sur une chaise",t:45},{n:"25 Abdo crunchs",t:60},{n:"30s Talons-fesses",t:30},
+  {n:"20 Ponts fessiers au sol",t:45},{n:"20s Mountain Climbers",t:30},{n:"15 Squats sumos",t:45}
+];
+const S=[
+  "15m Tapis incliné + 3x15 Presse",
+  "10m Rameur + 3x12 Tirage poitrine",
+  "20m Vélo + 3x15 Fentes",
+  "15m Elliptique + 3x30s Gainage",
+  "12m Escalier + 3x15 Leg Curl",
+  "15m Tapis rapide + 3x12 Développé épaules",
+  "10m Rameur + 3x15 Abdo poulie",
+  "20m Vélo fractionné + 3x15 Extensions jambes",
+  "15m Marche rapide + 3x12 Rowing",
+  "15m Elliptique + 3x20 Hyperextensions"
+];
+const C=["ROUGE 🔴","BLEU 🔵","VERT 🟢","JAUNE 🟡","ORANGE 🟠","VIOLET 🟣"];
+const Q=[
+  {q:"Sucres dans 1 soda ?",c:["3","7","12"],b:1,g:"15 Fentes alternées"},
+  {q:"Durée envie sucre ?",c:["3-5 min","1h","Tout le soir"],b:0,g:"30s Gainage planche"},
+  {q:"Boisson coupe-faim ?",c:["Verre d'eau","Jus","Sirop"],b:0,g:"25 Jumping Jacks"},
+  {q:"Fruit moins sucré ?",c:["Banane","Framboise","Raisin"],b:1,g:"30 Montées de genoux"},
+  {q:"Chocolat moins sucré ?",c:["Lait","Noir 85%","Blanc"],b:1,g:"30s Chaise au mur"},
+  {q:"Sucre caché dans ketchup ?",c:["0 %","20 %","50 %"],b:1,g:"12 Pompes"},
+  {q:"Marcher 10m après repas :",c:["Ralentit tout","Baisse le pic de sucre","Rien"],b:1,g:"20 Ponts fessiers"},
+  {q:"Max sucre/jour (OMS) ?",c:["25 g","100 g","150 g"],b:0,g:"15 Squats sumos"},
+  {q:"Manquer de sommeil attire :",c:["Légumes","Sucre et gras","Eau"],b:1,g:"20s Mountain Climbers"},
+  {q:"Brosser dents après repas :",c:["Coupe envie sucre","Donne faim","Rien"],b:0,g:"30s Talons-fesses"}
+];
+const CT=[
+  "« Cela semble impossible jusqu'à ce qu'on le fasse. » - Mandela",
+  "« Se relever à chaque chute est la vraie gloire. » - Confucius",
+  "« Un voyage de mille lieues commence par un pas. » - Lao Tseu",
+  "« Avancer comme à vélo pour garder l'équilibre. » - Einstein",
+  "« Prends soin de ton corps, ton seul foyer. » - J. Rohn",
+  "« La persévérance vient à bout de tout. » - Virgile",
+  "« Chaque jour est une nouvelle vie. » - Marc Aurèle",
+  "« Le bonheur est l'accord entre actes et paroles. » - Gandhi",
+  "« Déplacer une montagne commence par de petites pierres. » - Confucius",
+  "« Qui veut faire quelque chose trouve un moyen. » - Proverbe"
+];
+const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître"];
+function pk(a,k){let q=JSON.parse(localStorage.getItem(k)||'[]');if(!q.length)q=a.map((_,i)=>i).sort(()=>Math.random()-.5);let x=q.pop();localStorage.setItem(k,JSON.stringify(q));return a[x];}
+let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),mc=0,pt=1,iv,sc=0,ctb=1;
+if(localStorage.getItem('ld')!==dt){td.forEach(t=>t.d=0);localStorage.setItem('ld',dt);}
+$('cj').innerText="🌟 "+CT[nw.getDate()%CT.length];
+function tb(n){ctb=n;document.querySelectorAll('.tab,.nav button').forEach(e=>e.classList.remove('on'));$('t'+n).classList.add('on');$('b'+n).classList.add('on');}
+function up(){$('v').innerText=v;$('m').innerText=m+'m';$('n').innerText="Niv. "+(Math.floor(v/5)+1);$('ec').innerText=`🍬 ${v*5} sucres évités • 💰 ${v*2} € économisés`;$('bl').innerText="🏆 "+BD.slice(0,Math.min(Math.floor(v/5)+1,BD.length)).join(' • ');}up();
+function rC(){const y=nw.getFullYear(),mo=nw.getMonth(),d=nw.getDate(),nb=new Date(y,mo+1,0).getDate();let h='';for(let i=1;i<=nb;i++){const k=`${y}-${mo}-${i}`;h+=`<div class="day ${cal.includes(k)?'okd':''} ${i===d?'tod':''}">${i}</div>`;}$('cal').innerHTML=h;}rC();
+function mD(){const k=`${nw.getFullYear()}-${nw.getMonth()}-${nw.getDate()}`;if(!cal.includes(k)){cal.push(k);localStorage.setItem('cal',JSON.stringify(cal));rC();}}
+function rT(){$('tl').innerHTML=td.map((t,i)=>`<li><span class="${t.d?'dn':''}" onclick="tT(${i})">${t.d?'☑️':'⬜'} ${t.t}</span><b onclick="dT(${i})">✕</b></li>`).join('');localStorage.setItem('td',JSON.stringify(td));}rT();
+function at(){if($('ti').value.trim()){td.push({t:$('ti').value.trim(),d:0});$('ti').value="";rT();}}
+function tT(i){td[i].d=!td[i].d;if(td[i].d){v++;localStorage.setItem('v',v);up();mD();$('ct').innerText="🤍 "+pk(CT,'q_ct');$('ct').style.display='block';}rT();}
+function dT(i){td.splice(i,1);rT();}
+function sh(g,x){clearInterval(iv);mc=0;pt=1;$('ct').style.display='none';document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('cd').style.display='block';$('zs').style.display='none';$('zq').style.display='none';$('tm').style.display='block';$('bo').style.display='block';$('bn').style.display='block';$('tg').innerText=g;$('tx').innerText=x;}
+function tm(s){let r=s,f=()=>{$('tm').innerText=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');};f();iv=setInterval(()=>{if(--r<=0)clearInterval(iv);f();},1000);}
+function gd(s){sh(s?"💡 ACTION CONCRÈTE":"🛑 STOP SUCRE",s?pk(SOL,'q_sol'):pk(PH,'q_ph'));$('zq').innerHTML=`<button class="btn w" style="background:#334155;margin-bottom:5px" onclick="gd(0)">🔄 Autre phrase choc (50)</button><button class="btn w" style="background:#0284c7;margin-bottom:6px" onclick="gd(1)">💡 Solution concrète (50)</button>`;$('zq').style.display='block';tm(180);}
+function gs(){sh("🏋️ SALLE",pk(S,'q_s'));pt=3;tm(1800);}
+function gm(x){sh("MARCHE",x+" min");mc=x;tm(x*60);}
+function gC(){sh("🤍 RATTRAPAGE","Marche 15 min doucement.");mc=15;tm(900);}
+function gr(){sh("🎰 ROULETTE","...");$('bo').style.display='none';let k=0,ch=pk(D,'q_d');iv=setInterval(()=>{const d=D[Math.floor(Math.random()*D.length)];$('tx').innerText=d.n;if(++k>15){clearInterval(iv);$('tx').innerText=ch.n;$('bo').style.display='block';tm(ch.t);}},90);}
+function gc(){sh("🎨 CHASSE","5 trucs "+pk(C,'q_c'));mc=5;tm(300);}
+function gk(){sc=0;const g=pk(D,'q_d');sh("🍬 ÉCRASE !","Tape 10s !");$('zs').style.display='block';$('sc').innerText=0;$('bo').style.display='none';let r=10;$('tm').innerText="00:10";iv=setInterval(()=>{r--;$('tm').innerText="00:0"+r;if(r<=0){clearInterval(iv);$('zs').style.display='none';$('tx').innerText="Score "+sc+" ! Gage : "+g.n;$('bo').style.display='block';}},1000);}
+function tp(){$('sc').innerText=++sc;}
+function gq(){const x=pk(Q,'q_q');sh("🧠 QUIZ",x.q);$('tm').style.display='none';$('bo').style.display='none';$('zq').innerHTML=x.c.map((o,i)=>`<button class="btn w" style="background:#334155;margin-top:4px" onclick="aq(${i===x.b},'${x.g}')">${o}</button>`).join('');$('zq').style.display='block';}
+function aq(ok,g){$('zq').style.display='none';if(ok){$('tg').innerText="✅ JUSTE !";$('tx').innerText="Pas de sport ! +1 victoire";$('bo').style.display='block';$('bn').style.display='none';}else{$('tg').innerText="❌ RATÉ :";$('tx').innerText=g;$('tm').style.display='block';$('bo').style.display='block';tm(45);}}
+function gp(){sh("🌬️ RESPIRATION","Inspire 4s • Expire 4s");tm(60);}
+function wn(){v+=pt;m+=mc;localStorage.setItem('v',v);localStorage.setItem('m',m);up();mD();bk();$('ct').innerText="🤍 "+pk(CT,'q_ct');$('ct').style.display='block';}
+function bk(){clearInterval(iv);$('cd').style.display='none';tb(ctb);}
+function shr(){if(navigator.share)navigator.share({title:'SOS Sucre',url:location.href});else alert(location.href);}
+function rst(){if(confirm("Remettre à zéro ?")){localStorage.clear();location.reload();}}
+</script>
+</body>
+</html>
