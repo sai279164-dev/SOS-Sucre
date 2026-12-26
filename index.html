@@ -1,1 +1,46 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOS Sucre</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;user-select:none}
+body{margin:0;padding:8px 8px 55px;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.w{width:100%;max-width:360px}
+.bx{background:#1e293b;border-radius:10px;padding:7px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.v{display:block;font-size:1.1rem;font-weight:900;color:#4ade80}
+.eco{font-size:.7rem;color:#fde047}
+.jr{background:#172554;color:#bae6fd;padding:6px;border-radius:8px;font-size:.72rem}
+.cit{display:none;background:#065f46;padding:6px;border-radius:8px;font-size:.74rem}
+.sos{background:#ef4444;color:#fff;border:none;border-radius:50%;width:90px;height:90px;font-weight:900}
+.btn{border:none;padding:8px;border-radius:7px;font-size:.74rem;font-weight:700;color:#fff;background:#0284c7}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.ti{display:flex;gap:4px}
+.ti input{flex:1;padding:6px;border-radius:6px;border:none;background:#0f172a;color:#fff;user-select:text}
+.tl{list-style:none;padding:0;margin:4px 0 0;text-align:left}
+.tl li{background:#0f172a;padding:5px;border-radius:5px;display:flex;justify-content:space-between;font-size:.76rem;margin-top:3px}
+.dn{text-decoration:line-through;color:#64748b}
+.day{background:#0f172a;padding:4px 0;border-radius:4px;font-size:.66rem;color:#94a3b8}
+.okd{background:#16a34a;color:#fff}
+.tod{border:1px solid #38bdf8}
+.cd{display:none;padding:12px}
+.tm{font-size:2rem;font-weight:900;margin:5px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex}
+.nav button{flex:1;background:none;border:none;color:#94a3b8;padding:9px;font-weight:800}
+.nav button.on{color:#38bdf8}
+.tab{display:none;flex-direction:column;align-items:center;gap:5px;width:100%}
+.tab.on{display:flex}
+</style>
+</head>
+<body>
+<div class="bx w"><div class="top"><div>Victoires<span class="v" id="v">0</span></div><div>Marche<span class="v" style="color:#38bdf8" id="m">0m</span></div><div id="n">Niv. 1</div></div><div class="eco" id="ec"></div></div>
+<div class="jr w" id="cj"></div><div class="cit w" id="ct"></div>
+<button class="btn w" style="background:#e11d48" onclick="window.open('https://radiofrance.fr')">📻 ÉCOUTER FIP POP EN DIRECT</button>
+<div id="t1" class="tab on"><button class="sos" onclick="gd()">J'AI ENVIE<br>DE SUCRE !</button><button class="btn w" style="background:#d97706" onclick="gs()">🏋️ SALLE (+3)</button><div class="bx w"><div class="g2"><button class="btn" onclick="gm(5)">🚶 5m</button><button class="btn" onclick="gm(15)">🚶 15m</button><button class="btn" onclick="gm(30)">🥾 30m</button><button class="btn" onclick="gm(45)">⛰️ 45m</button></div></div><button class="btn w" style="background:#334155" onclick="gC()">🤍 J'ai craqué</button></div>
+<div id="t2" class="tab"><div class="bx w"><div class="g2"><button class="btn" style="background:#7c3aed" onclick="gr()">🎰 Roulette</button><button class="btn" style="background:#d97706" onclick="gc()">🎨 Couleurs</button><button class="btn" style="background:#db2777" onclick="gk()">🍬 Écrase</button><button class="btn" style="background:#059669" onclick="gq()">🧠 Quiz</button><button class="btn" style="background:#4f46e5;grid-column:span 2" onclick="gp()">🌬️ Respiration (1m)</button></div></div><div class="bx w" id="bl"></div></div>
+<div id="t3" class="tab"><div class="bx w"><div class="ti"><input id="ti" placeholder="To-Do..."><button class="btn" style="background:#22c55e" onclick="at()">+</button></div><ul class="tl" id="tl"></ul></div><div class="bx w"><div class="g7" id="cal"></div></div><button class="btn w" style="background:#2563eb" onclick="shr()">📤 Partager</button><button class="btn w" style="background:#7f1d1d" onclick="rst()">🔄 Remettre à zéro</button></div>
+<div class="cd bx w" id="cd"><div id="tg"></div><div id="tx" style="font-weight:800;margin:6px 0;color:#fde047"></div><div id="zs" style="display:none"><button class="sos" style="width:70px;height:70px" onclick="tp()">🍩</button><div>Score: <b id="sc">0</b></div></div><div id="zq" style="display:none"></div><div class="tm" id="tm"></div><button class="btn w" style="background:#16a34a" id="bo" onclick="wn()">C'est fait ! 💪</button><button class="btn w" style="background:none" id="bn" onclick="bk()">Retour</button></div>
+<div class="nav"><button class="on" id="b1" onclick="tb(1)">⚡ Action</button><button id="b2" onclick="tb(2)">🎮 Jeux</button><button id="b3" onclick="tb(3)">📅 Suivi</button></div>
