@@ -38,47 +38,9 @@ body{margin:0;padding:8px 8px 55px;background:#0f172a;color:#fff;display:flex;fl
 <body>
 <div class="bx w"><div class="top"><div>Victoires<span class="v" id="v">0</span></div><div>Marche<span class="v" style="color:#38bdf8" id="m">0m</span></div><div id="n">Niv. 1</div></div><div class="eco" id="ec"></div></div>
 <div class="jr w" id="cj"></div><div class="cit w" id="ct"></div>
-<audio id="au" preload="none" src="https://radiofrance.fr"></audio>
-<button class="btn w" style="background:#e11d48" id="bm" onclick="tm2()">📻 RADIO FIP POP</button>
+<button class="btn w" style="background:#e11d48" onclick="window.open('https://radiofrance.fr')">📻 ÉCOUTER FIP POP EN DIRECT</button>
 <div id="t1" class="tab on"><button class="sos" onclick="gd()">J'AI ENVIE<br>DE SUCRE !</button><button class="btn w" style="background:#d97706" onclick="gs()">🏋️ SALLE (+3)</button><div class="bx w"><div class="g2"><button class="btn" onclick="gm(5)">🚶 5m</button><button class="btn" onclick="gm(15)">🚶 15m</button><button class="btn" onclick="gm(30)">🥾 30m</button><button class="btn" onclick="gm(45)">⛰️ 45m</button></div></div><button class="btn w" style="background:#334155" onclick="gC()">🤍 J'ai craqué</button></div>
 <div id="t2" class="tab"><div class="bx w"><div class="g2"><button class="btn" style="background:#7c3aed" onclick="gr()">🎰 Roulette</button><button class="btn" style="background:#d97706" onclick="gc()">🎨 Couleurs</button><button class="btn" style="background:#db2777" onclick="gk()">🍬 Écrase</button><button class="btn" style="background:#059669" onclick="gq()">🧠 Quiz</button><button class="btn" style="background:#4f46e5;grid-column:span 2" onclick="gp()">🌬️ Respiration (1m)</button></div></div><div class="bx w" id="bl"></div></div>
 <div id="t3" class="tab"><div class="bx w"><div class="ti"><input id="ti" placeholder="To-Do..."><button class="btn" style="background:#22c55e" onclick="at()">+</button></div><ul class="tl" id="tl"></ul></div><div class="bx w"><div class="g7" id="cal"></div></div><button class="btn w" style="background:#2563eb" onclick="shr()">📤 Partager</button><button class="btn w" style="background:#7f1d1d" onclick="rst()">🔄 Remettre à zéro</button></div>
 <div class="cd bx w" id="cd"><div id="tg"></div><div id="tx" style="font-weight:800;margin:6px 0;color:#fde047"></div><div id="zs" style="display:none"><button class="sos" style="width:70px;height:70px" onclick="tp()">🍩</button><div>Score: <b id="sc">0</b></div></div><div id="zq" style="display:none"></div><div class="tm" id="tm"></div><button class="btn w" style="background:#16a34a" id="bo" onclick="wn()">C'est fait ! 💪</button><button class="btn w" style="background:none" id="bn" onclick="bk()">Retour</button></div>
-<div class="nav"><button class="on" id="b1" onclick="tb(1)">⚡ Action</button><button id="b2" onclick="tb(2)">🎮 Jeux</button><button id="b3" onclick="tb(3)">📅 Suivi</button></div><script>
-const $=i=>document.getElementById(i),nw=new Date();
-const D=[{n:"20 Squats",t:60},{n:"30s Gainage",t:30},{n:"15 Pompes",t:60}];
-const S=["15m Tapis + Presse","10m Rameur + Gainage"],C=["ROUGE 🔴","BLEU 🔵","VERT 🟢"];
-const Q=[{q:"Sucres dans 1 soda ?",c:["3","7","12"],b:1,g:"15 Squats"},{q:"Durée envie sucre ?",c:["3-5 min","1h","Tout le soir"],b:0,g:"30s gainage"},{q:"Boisson coupe-faim ?",c:["Verre d'eau","Jus","Sirop"],b:0,g:"20 Jumping Jacks"},{q:"Fruit moins sucré ?",c:["Banane","Framboise","Raisin"],b:1,g:"20 Genoux"},{q:"Chocolat moins sucré ?",c:["Lait","Noir 85%","Blanc"],b:1,g:"15 Squats"}];
-const CT=["« Cela semble impossible jusqu'à ce qu'on le fasse. » - Mandela","« Se relever à chaque chute est la vraie gloire. » - Confucius","« Un voyage de mille lieues commence par un pas. » - Lao Tseu","« Avancer comme à vélo pour garder l'équilibre. » - Einstein","« Prends soin de ton corps, ton seul foyer. » - J. Rohn"];
-const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître"];
-let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),mc=0,pt=1,iv,sc=0,ctb=1;
-$('cj').innerText="🌟 "+CT[nw.getDate()%CT.length];
-function tb(n){ctb=n;document.querySelectorAll('.tab,.nav button').forEach(e=>e.classList.remove('on'));$('t'+n).classList.add('on');$('b'+n).classList.add('on');}
-function up(){$('v').innerText=v;$('m').innerText=m+'m';$('n').innerText="Niv. "+(Math.floor(v/5)+1);$('ec').innerText=`🍬 ${v*5} sucres évités • 💰 ${v*2} € économisés`;$('bl').innerText="🏆 "+BD.slice(0,Math.min(Math.floor(v/5)+1,BD.length)).join(' • ');}up();
-function tm2(){const a=$('au'),b=$('bm');if(a.paused){a.play();b.innerText="⏸️ PAUSE RADIO";}else{a.pause();b.innerText="📻 RADIO FIP POP";}}
-function rC(){const y=nw.getFullYear(),mo=nw.getMonth(),d=nw.getDate(),nb=new Date(y,mo+1,0).getDate();let h='';for(let i=1;i<=nb;i++){const k=`${y}-${mo}-${i}`;h+=`<div class="day ${cal.includes(k)?'okd':''} ${i===d?'tod':''}">${i}</div>`;}$('cal').innerHTML=h;}rC();
-function mD(){const k=`${nw.getFullYear()}-${nw.getMonth()}-${nw.getDate()}`;if(!cal.includes(k)){cal.push(k);localStorage.setItem('cal',JSON.stringify(cal));rC();}}
-function rT(){$('tl').innerHTML=td.map((t,i)=>`<li><span class="${t.d?'dn':''}" onclick="tT(${i})">${t.d?'☑️':'⬜'} ${t.t}</span><b onclick="dT(${i})">✕</b></li>`).join('');localStorage.setItem('td',JSON.stringify(td));}rT();
-function at(){if($('ti').value.trim()){td.push({t:$('ti').value.trim(),d:0});$('ti').value="";rT();}}
-function tT(i){td[i].d=!td[i].d;if(td[i].d){v++;localStorage.setItem('v',v);up();mD();$('ct').innerText="🤍 "+CT[Math.floor(Math.random()*CT.length)];$('ct').style.display='block';}rT();}
-function dT(i){td.splice(i,1);rT();}
-function sh(g,x){clearInterval(iv);mc=0;pt=1;$('ct').style.display='none';document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('cd').style.display='block';$('zs').style.display='none';$('zq').style.display='none';$('tm').style.display='block';$('bo').style.display='block';$('bn').style.display='block';$('tg').innerText=g;$('tx').innerText=x;}
-function tm(s){let r=s,f=()=>{$('tm').innerText=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');};f();iv=setInterval(()=>{if(--r<=0)clearInterval(iv);f();},1000);}
-function gd(){const d=D[Math.floor(Math.random()*D.length)];sh("DÉFI",d.n);tm(d.t);}
-function gs(){sh("🏋️ SALLE",S[Math.floor(Math.random()*S.length)]);pt=3;tm(1800);}
-function gm(x){sh("MARCHE",x+" min");mc=x;tm(x*60);}
-function gC(){sh("🤍 RATTRAPAGE","Marche 15 min doucement.");mc=15;tm(900);}
-function gr(){sh("🎰 ROULETTE","...");$('bo').style.display='none';let k=0;iv=setInterval(()=>{const d=D[Math.floor(Math.random()*D.length)];$('tx').innerText=d.n;if(++k>15){clearInterval(iv);$('bo').style.display='block';tm(d.t);}},90);}
-function gc(){sh("🎨 CHASSE","5 trucs "+C[Math.floor(Math.random()*C.length)]);mc=5;tm(300);}
-function gk(){sc=0;sh("🍬 ÉCRASE !","Tape 10s !");$('zs').style.display='block';$('sc').innerText=0;$('bo').style.display='none';let r=10;$('tm').innerText="00:10";iv=setInterval(()=>{r--;$('tm').innerText="00:0"+r;if(r<=0){clearInterval(iv);$('zs').style.display='none';$('tx').innerText="Score "+sc+" ! 15 Squats";$('bo').style.display='block';}},1000);}
-function tp(){$('sc').innerText=++sc;}
-function gq(){const x=Q[Math.floor(Math.random()*Q.length)];sh("🧠 QUIZ",x.q);$('tm').style.display='none';$('bo').style.display='none';$('zq').innerHTML=x.c.map((o,i)=>`<button class="btn w" style="background:#334155;margin-top:4px" onclick="aq(${i===x.b},'${x.g}')">${o}</button>`).join('');$('zq').style.display='block';}
-function aq(ok,g){$('zq').style.display='none';if(ok){$('tg').innerText="✅ JUSTE !";$('tx').innerText="Pas de sport ! +1 victoire";$('bo').style.display='block';$('bn').style.display='none';}else{$('tg').innerText="❌ RATÉ :";$('tx').innerText=g;$('tm').style.display='block';$('bo').style.display='block';tm(45);}}
-function gp(){sh("🌬️ RESPIRATION","Inspire 4s • Expire 4s");tm(60);}
-function wn(){v+=pt;m+=mc;localStorage.setItem('v',v);localStorage.setItem('m',m);up();mD();bk();$('ct').innerText="🤍 "+CT[Math.floor(Math.random()*CT.length)];$('ct').style.display='block';}
-function bk(){clearInterval(iv);$('cd').style.display='none';tb(ctb);}
-function shr(){if(navigator.share)navigator.share({title:'SOS Sucre',url:location.href});else alert(location.href);}
-function rst(){if(confirm("Remettre à zéro ?")){localStorage.clear();location.reload();}}
-</script>
-</body>
-</html>
+<div class="nav"><button class="on" id="b1" onclick="tb(1)">⚡ Action</button><button id="b2" onclick="tb(2)">🎮 Jeux</button><button id="b3" onclick="tb(3)">📅 Suivi</button></div>
