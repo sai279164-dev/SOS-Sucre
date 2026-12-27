@@ -66,10 +66,7 @@ const S=["15m Tapis + Presse","10m Rameur + Tirage","20m Vélo + Fentes"];
 const C=["ROUGE 🔴","BLEU 🔵","VERT 🟢","JAUNE 🟡"];
 const Q=[{q:"Sucres dans 1 soda ?",c:["3","7","12"],b:1,g:"15 Fentes"},{q:"Durée envie sucre ?",c:["3-5 min","1h","Tout le soir"],b:0,g:"30s Gainage"},{q:"Boisson coupe-faim ?",c:["Verre d'eau","Jus","Sirop"],b:0,g:"25 Jumping Jacks"},{q:"Fruit moins sucré ?",c:["Banane","Framboise","Raisin"],b:1,g:"30 Genoux"}];
 const CT=["« Cela semble impossible jusqu'à ce qu'on le fasse. » - Mandela","« Se relever à chaque chute est la vraie gloire. » - Confucius","« Un voyage de mille lieues commence par un pas. » - Lao Tseu"];
-const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître","💎 Diamant","🚀 Invincible","⚡ Phénix","🌟 Légende","🦁 Lion","🏔️ Sommet","🌌 Infini"];
-</script> coller juste en dessous de ton Bloc 2 dans index.html sur GitHub :
-html
-<script>
+const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître","💎 Diamant","🚀 Invincible","⚡ Phénix","🌟 Légende","🦁 Lion","🏔️ Sommet","🌌 Infini"];<script>
 function pk(a,k){let q=JSON.parse(localStorage.getItem(k)||'[]');if(!q.length)q=a.map((_,i)=>i).sort(()=>Math.random()-.5);let x=q.pop();localStorage.setItem(k,JSON.stringify(q));return a[x];}
 function spk(t){if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.95;speechSynthesis.speak(u);}}
 let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,sr=+localStorage.getItem('sr')||0,st=+localStorage.getItem('st')||0,cr=+localStorage.getItem('cr')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),mc=0,pt=1,iv,sc=0,ctb=1,isSt=0;
