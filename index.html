@@ -3,90 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOS Sucre</title>
+<title>Résiste</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><circle cx='50' cy='50' r='36' fill='%2316a34a'/><text y='65' x='50' font-size='46' text-anchor='middle'>🍏</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><circle cx='50' cy='50' r='36' fill='%2316a34a'/><text y='65' x='50' font-size='46' text-anchor='middle'>🍏</text></svg>">
 <style>
-*{box-sizing:border-box;font-family:sans-serif;user-select:none}
-body{margin:0;padding:8px 8px 55px;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
-.w{width:100%;max-width:360px}
-.bx{background:#1e293b;border-radius:10px;padding:7px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.v{display:block;font-size:1.1rem;font-weight:900;color:#4ade80}
-.eco{font-size:.7rem;color:#fde047}
-.jr{background:#172554;color:#bae6fd;padding:6px;border-radius:8px;font-size:.72rem}
-.cit{display:none;background:#065f46;padding:6px;border-radius:8px;font-size:.74rem}
-.sos{background:#ef4444;color:#fff;border:none;border-radius:50%;width:90px;height:90px;font-weight:900}
-.btn{border:none;padding:8px;border-radius:7px;font-size:.74rem;font-weight:700;color:#fff;background:#0284c7}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:10px 10px 72px;background:radial-gradient(circle at top,#1e293b,#090d16 80%);min-height:100vh;color:#f8fafc;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.w{width:100%;max-width:375px}
+.bx{background:rgba(30,41,59,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:15px;padding:10px;box-shadow:0 5px 18px rgba(0,0,0,.25)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:#94a3b8}
+.v{display:block;font-size:1.15rem;font-weight:900;color:#4ade80;margin-top:2px}
+.eco{font-size:.7rem;color:#fde047;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.07);font-weight:600}
+.rad{display:none;background:linear-gradient(135deg,#b45309,#78350f);border:1px solid rgba(251,191,36,.35);color:#fef3c7;padding:8px 10px;border-radius:13px;font-size:.74rem;font-weight:700}
+.jr{background:linear-gradient(135deg,rgba(30,58,138,.65),rgba(23,37,84,.85));border:1px solid rgba(96,165,250,.25);color:#e0f2fe;padding:8px 10px;border-radius:13px;font-size:.73rem;line-height:1.35}
+.cit{display:none;background:linear-gradient(135deg,#065f46,#064e3b);border:1px solid rgba(52,211,153,.3);padding:9px 11px;border-radius:13px;font-size:.75rem;line-height:1.35}
+.sos{background:linear-gradient(145deg,#ff4b4b,#dc2626);color:#fff;border:3px solid rgba(255,255,255,.22);border-radius:50%;width:100px;height:100px;font-weight:900;font-size:.84rem;box-shadow:0 0 25px rgba(239,68,68,.5);margin:2px 0}
+.sos:active,.btn:active{transform:scale(.96)}
+.btn{border:1px solid rgba(255,255,255,.1);padding:9px 7px;border-radius:11px;font-size:.74rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#0ea5e9,#0284c7);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.hm,.sl{background:#0f172a;border:1px solid #334155;color:#cbd5e1;padding:5px 2px;border-radius:7px;font-size:.7rem}
-.hm.on,.sl.on{background:#2563eb;border-color:#60a5fa;color:#fff;font-weight:800}
-.ti{display:flex;gap:4px;margin-top:4px}
-.ti input,textarea{flex:1;padding:6px;border-radius:6px;border:none;background:#0f172a;color:#fff;user-select:text;font-size:.74rem;width:100%}
-.tl{list-style:none;padding:0;margin:4px 0 0;text-align:left}
-.tl li{background:#0f172a;padding:5px;border-radius:5px;display:flex;justify-content:space-between;font-size:.76rem;margin-top:3px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.hm,.sl{background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;padding:6px 2px;border-radius:9px;font-size:.7rem;font-weight:600}
+.hm.on,.sl.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-color:#93c5fd;color:#fff;font-weight:800}
+.ti{display:flex;gap:5px;margin-top:5px}
+.ti input,textarea{flex:1;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(15,23,42,.85);color:#fff;user-select:text;font-size:.74rem;width:100%;outline:none}
+.tl{list-style:none;padding:0;margin:5px 0 0;text-align:left}
+.tl li{background:rgba(15,23,42,.7);border:1px solid rgba(255,255,255,.06);padding:7px 9px;border-radius:9px;display:flex;justify-content:space-between;font-size:.75rem;margin-top:4px}
 .dn{text-decoration:line-through;color:#64748b}
-.day{background:#0f172a;padding:4px 0;border-radius:4px;font-size:.66rem;color:#94a3b8}
-.okd{background:#16a34a;color:#fff}
-.tod{border:1px solid #38bdf8}
-.cd{display:none;padding:12px}
-.tm{font-size:2rem;font-weight:900;margin:5px 0}
-.bar{background:#0f172a;border-radius:6px;height:10px;overflow:hidden;margin:5px 0}
-.fill{background:#4ade80;height:100%;width:0%}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex}
-.nav button{flex:1;background:none;border:none;color:#94a3b8;padding:9px;font-weight:800}
-.nav button.on{color:#38bdf8}
-.tab{display:none;flex-direction:column;align-items:center;gap:5px;width:100%}
+.day{background:rgba(15,23,42,.75);padding:5px 0;border-radius:7px;font-size:.66rem;color:#94a3b8}
+.okd{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-weight:800}
+.tod{border:1.5px solid #38bdf8}
+.cd{display:none;padding:15px}
+.tm{font-size:2.2rem;font-weight:900;margin:7px 0;color:#38bdf8}
+.bar{background:rgba(15,23,42,.9);border-radius:99px;height:11px;overflow:hidden;margin:6px 0;border:1px solid rgba(255,255,255,.08)}
+.fill{background:linear-gradient(90deg,#22c55e,#4ade80);height:100%;width:0%;border-radius:99px}
+.nav{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:375px;background:rgba(15,23,42,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:16px;display:flex;padding:4px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.nav button{flex:1;background:none;border:none;color:#94a3b8;padding:8px;font-weight:800;font-size:.76rem;border-radius:12px}
+.nav button.on{color:#fff;background:rgba(56,189,248,.2)}
+.tab{display:none;flex-direction:column;align-items:center;gap:7px;width:100%}
 .tab.on{display:flex}
 </style>
 </head>
 <body>
-<div class="bx w"><div class="top"><div>Victoires<span class="v" id="v">0</span></div><div>Série<span class="v" style="color:#fb923c" id="sr">0j 🔥</span></div><div>Marche<span class="v" style="color:#38bdf8" id="m">0m</span></div><div id="n">Niv. 1</div></div><div class="eco" id="ec"></div></div>
-<div class="bx w top" style="padding:5px 8px"><span style="font-size:.74rem;font-weight:800;color:#38bdf8" id="ea">💧 Eau : 0 / 6 verres</span><button class="btn" style="padding:4px 10px;font-size:.7rem" onclick="aEa()">+1 verre 💧</button></div>
-<div class="jr w" id="cj"></div>
-<div class="bx w"><div class="g4"><button class="hm" id="h0" onclick="sH(0)">😊 Top</button><button class="hm" id="h1" onclick="sH(1)">😐 Moyen</button><button class="hm" id="h2" onclick="sH(2)">😴 Fatigue</button><button class="hm" id="h3" onclick="sH(3)">😰 Stress</button></div><div class="g2" style="margin-top:4px"><button class="sl" id="s0" onclick="sSl(0)">🌙 Top nuit</button><button class="sl" id="s1" onclick="sSl(1)">🥱 Nuit courte</button></div></div>
-<div class="cit w" id="ct"></div>
-<div class="g3 w"><button class="btn" style="background:#e11d48;padding:6px" onclick="window.open('https://radiofrance.fr')">📻 FIP Pop</button><button class="btn" style="background:#be185d;padding:6px" onclick="window.open('https://radiofrance.fr')">🎶 Groove</button><button class="btn" style="background:#9d174d;padding:6px" onclick="window.open('https://radiofrance.fr')">🎷 Jazz</button></div>
-<div id="t1" class="tab on"><button class="sos" onclick="gd(0)">J'AI ENVIE<br>DE SUCRE !</button><div class="g2 w"><button class="btn" style="background:#475569" onclick="gSal()">🏛️ En salle</button><button class="btn" style="background:#0d9488" onclick="gMus(0)">🚪 Sortie musée</button></div><div class="g2 w"><button class="btn" style="background:#2563eb" onclick="gSac()">🎒 Sac Musée</button><button class="btn" style="background:#15803d" onclick="gCol()">🥗 Idée Collation</button></div><div class="g2 w"><button class="btn" style="background:#0369a1" onclick="gCrs()">🛒 Courses/Resto</button><button class="btn" style="background:#ca8a04" onclick="gMou()">🔋 Coup de mou</button></div><div class="g2 w"><button class="btn" style="background:#7e22ce" onclick="gEmo()">🛡️ Anti-Émotions</button><button class="btn" style="background:#d97706" onclick="gs()">🏋️ Sport (+3)</button></div><div class="bx w"><div class="g2"><button class="btn" onclick="gm(5)">🚶 5m</button><button class="btn" onclick="gm(15)">🚶 15m</button><button class="btn" onclick="gm(30)">🥾 30m</button><button class="btn" onclick="gm(45)">⛰️ 45m</button></div></div><div class="g2 w"><button class="btn" style="background:#be185d" onclick="gPhr()">⚡ 25 Phrases</button><button class="btn" style="background:#7c3aed" onclick="gCin()">🍿 Mode Ciné</button></div><div class="g2 w"><button class="btn" style="background:#0f766e" onclick="gAlt()">🔄 Alternatives</button><button class="btn" style="background:#4338ca" onclick="gBil()">🗓️ Bilan soir</button></div><button class="btn w" style="background:#334155" onclick="gC()">🤍 J'ai craqué</button></div>
-<div id="t2" class="tab"><div class="bx w"><div class="g2"><button class="btn" style="background:#7c3aed" onclick="gr()">🎰 Roulette</button><button class="btn" style="background:#d97706" onclick="gc()">🎨 Couleurs</button><button class="btn" style="background:#db2777" onclick="gk()">🍬 Écrase</button><button class="btn" style="background:#059669" onclick="gq()">🧠 Quiz</button><button class="btn" style="background:#0284c7" onclick="gDef()">🏆 Défi 3 jours</button><button class="btn" style="background:#b45309" onclick="gDec()">🔍 Sucres cachés</button><button class="btn" style="background:#4f46e5" onclick="gp()">🌬️ Respire (1m)</button><button class="btn" style="background:#0d9488" onclick="gClm()">🧘‍♀️ Calme (10m)</button></div></div><div class="bx w" id="bl"></div></div>
-<div id="t3" class="tab"><div class="bx w" id="bil" style="font-size:.75rem;font-weight:700;color:#bae6fd"></div><div class="bx w"><div style="font-size:.72rem;font-weight:800;color:#38bdf8">🍽️ MES REPAS DU JOUR</div><div class="ti"><input id="m0" oninput="sM()" placeholder="🌅 Matin..."></div><div class="ti"><input id="m1" oninput="sM()" placeholder="☀️ Midi..."></div><div class="ti"><input id="m2" oninput="sM()" placeholder="🍎 Collation (vestiaire)..."></div><div class="ti"><input id="m3" oninput="sM()" placeholder="🌙 Soir..."></div></div><div class="bx w"><div style="font-size:.72rem;font-weight:800;color:#fde047;margin-bottom:4px">🎁 MA BOÎTE À RÉCOMPENSES</div><div class="ti"><input id="rn" placeholder="Mon cadeau (ex: Massage)"><input id="rp" type="number" style="max-width:65px" placeholder="€"><button class="btn" style="background:#eab308" onclick="sRw()">OK</button></div><div class="bar"><div class="fill" id="rf"></div></div><div id="rt" style="font-size:.7rem;color:#cbd5e1"></div></div><div class="bx w"><div style="font-size:.72rem;font-weight:800;color:#a7f3d0;margin-bottom:4px">📝 MON CARNET DE DÉCLICS</div><textarea id="nt" rows="2" oninput="sNt()" placeholder="Ce qui marche pour moi (ex: pomme à 17h au vestiaire)..."></textarea></div><div class="bx w"><div class="ti"><input id="ti" placeholder="To-Do..."><button class="btn" style="background:#22c55e" onclick="at()">+</button></div><ul class="tl" id="tl"></ul></div><div class="bx w"><div class="g7" id="cal"></div></div><button class="btn w" style="background:#2563eb" onclick="shr()">📤 Partager</button><button class="btn w" style="background:#7f1d1d" onclick="rst()">🔄 Remettre à zéro</button></div>
-<div class="cd bx w" id="cd"><div id="tg"></div><div id="tx" style="font-weight:800;margin:6px 0;color:#fde047"></div><div id="zs" style="display:none"><button class="sos" style="width:70px;height:70px" onclick="tp()">🍩</button><div>Score: <b id="sc">0</b></div></div><div id="zq" style="display:none"></div><div class="tm" id="tm"></div><button class="btn w" style="background:#16a34a" id="bo" onclick="wn()">C'est fait ! 💪</button><button class="btn w" style="background:none" id="bn" onclick="bk()">Retour</button></div>
-<div class="nav"><button class="on" id="b1" onclick="tb(1)">⚡ Action</button><button id="b2" onclick="tb(2)">🎮 Jeux</button><button id="b3" onclick="tb(3)">📅 Suivi</button></div><script>
-const $=i=>document.getElementById(i),nw=new Date(),dt=nw.toDateString();
-const EMO=["💢 COLÈRE / CONTRARIÉTÉ : Écris ce qui t'énerve sur un papier et déchire-le, ou secoue tes bras 30s !","😢 TRISTESSE / COUP DE BLEU : Envoie un message à une amie ou mets une chanson qui te donne le sourire.","😑 ENNUI / VIDE : Change de pièce, range un tiroir ou lance une partie de jeu dans l'onglet 🎮 Jeux !","😰 ANXIÉTÉ / TENSION : Pose les deux pieds à plat au sol, relâche ta mâchoire et souffle 5 fois lentement."];
-const SLP=["🌙 Bonne nuit récupératrice ! Ton énergie est stable aujourd'hui.","🥱 Nuit courte : ton cerveau réclamera du sucre pour compenser. Prépare ta collation ce matin !"];
-const COL=["🍎 1 pomme croquante + 10 amandes nature.","🥛 1 yaourt nature (ou skyr) + un peu de cannelle.","🥚 1 œuf dur + quelques tomates cerises.","🍌 1 petite banane + 1 carré de chocolat noir 85 %.","🧀 1 portion de fromage + 2 galettes de céréales complètes."];
-const DEF=["🏆 DÉFI 3 JOURS : Zéro soda ni boisson sucrée (eau plate ou pétillante uniquement) !","🏆 DÉFI 3 JOURS : Prendre ta collation au vestiaire avant de sortir du musée !","🏆 DÉFI 3 JOURS : Zéro viennoiserie ni pâtisserie en passant devant les boulangeries !","🏆 DÉFI 3 JOURS : Boire tes 6 verres d'eau chaque jour !"];
-const DEC=["🥤 1 canette de soda = 7 morceaux de sucre !","🥐 1 pain au chocolat = 3 morceaux de sucre + beaucoup de graisses saturées.","🍓 1 yaourt aux fruits industriel = 3 à 4 morceaux de sucre cachés.","🥣 1 bol de céréales du matin = 4 morceaux de sucre.","🧃 1 verre de jus d'orange industriel = 5 morceaux de sucre (sans fibres).","🍫 1 barre chocolatée = 6 morceaux de sucre."];
-const ALT=["🥤 Envie de Coca / Soda ➡️ Eau pétillante bien fraîche + rondelle de citron !","🍫 Envie de chocolat au lait ➡️ 1 carré de chocolat noir 85 % fondu lentement.","🥐 Envie de viennoiserie ➡️ 1 pomme croquante + 10 amandes nature.","🍬 Envie de bonbons ➡️ Chewing-gum ou pastille menthe forte sans sucre.","🍨 Envie de glace / dessert ➡️ Yaourt nature frais avec un peu de cannelle ou vanille.","☕ Envie de café sucré ➡️ Café ou tisane vanille/cannelle sans sucre ajouté."];
-const HM=[["😊 Super énergie ! Profite de cet élan pour garder tes bonnes habitudes.","😊 Tu es au top : prépare une collation saine pour ce soir.","😊 Belle énergie ! Garde une bouteille d'eau près de toi.","😊 Ton moral est haut : aucun besoin de sucre aujourd'hui.","😊 Profite de cette forme pour marcher 15 min après le repas !"],["😐 Journée calme : reste hydratée et prévois ta collation avant de sortir.","😐 Attention à l'ennui : occupe tes mains et ton esprit.","😐 Garde le cap : bois un grand verre d'eau dès un petit creux.","😐 Mise sur une tisane parfumée ce soir pour te faire plaisir sans sucre.","😐 Ne te laisse pas piéger par la routine : évite les vitrines !"],["😴 Fatigue détectée : ton cerveau réclame du sucre pour se réveiller. Bois de l'eau !","😴 Le sucre donne un faux coup de fouet suivi d'un gros crash.","😴 Sois douce avec toi : mange un fruit ou des amandes, et dors tôt !","😴 La fatigue ouvre l'appétit : prépare ta collation au vestiaire.","😴 Ton corps réclame du repos, pas de gâteaux. Couche-toi tôt ce soir."],["😰 Stress détecté : le sucre ne calmera pas la tension. Respire 1 min.","😰 Le stress appelle le sucre par réflexe : bois un grand verre d'eau fraîche.","😰 Relâche tes épaules et souffle lentement : ne mange pas ton stress.","😰 Au musée, utilise le jeu d'observation en salle pour apaiser ton esprit.","😰 Offre-toi une douche chaude ou de la musique plutôt que du sucre."]];
-const SAL=["🖼️ OBSERVATION : Trouve 5 détails cachés sur l'œuvre devant toi.","🦵 ISOMÉTRIE : Contracte tes cuisses et fessiers 10s en silence (3 fois).","🌬️ RESPIRATION 4-7-8 : Inspire 4s, bloque 7s, souffle 8s par le nez.","✋ ACUPRESSION : Presse le creux entre le pouce et l'index pendant 30s."];
-const CRS=["🛒 COURSES : Ne fais jamais tes courses le ventre vide et suis ta liste !","🚫 RAYON PIÈGE : Évite complètement l'allée des biscuits, bonbons et sodas.","🍽️ AU RESTO : Commande un café ou une tisane à la place du dessert.","🥗 ENTREE + PLAT : Prends une entrée de crudités plutôt qu'un dessert sucré.","👀 CAISSE : Ne regarde pas les friandises posées devant la caisse !"];
-const MOU=["🍋 EAU CITRONNÉE : Bois un grand verre d'eau fraîche avec du citron.","🤸 ÉTIREMENT EXPRESS : Étire tes bras vers le ciel et ouvre la cage thoracique 1 min.","🥜 VRAI CARBURANT : Mange 10 amandes ou un yaourt nature pour remonter ta batterie.","🪟 AIR FRAIS : Ouvre la fenêtre et prends 10 grandes inspirations d'air frais.","🧼 COUP DE FOUET : Passe de l'eau froide sur ton visage et tes poignets."];
-const PH=["⚡ Ce n'est pas toi qui as faim, c'est le sucre qui réclame sa dose.","⚡ 30s en bouche = des heures de fatigue. N'avale pas ce piège !","⚡ Le sucre te ment : il promet du réconfort mais vole ton énergie.","⚡ Si tu cèdes maintenant, tu nourris l'envie de demain.","⚡ Ne troque pas ce que tu veux VRAIMENT contre ce que tu veux tout de suite.","⚡ Coupe le disque rayé : bois un grand verre d'eau et change de pièce !","⚡ Tu es plus forte qu'un aliment industriel. Reprends le contrôle !","⚡ Chaque fois que tu dis NON, l'obsession perd sa force.","⚡ Ton cerveau te joue un tour chimique. Ne te laisse pas manipuler.","⚡ Manger ce sucre ajoutera juste de la culpabilité à ton stress.","⚡ Respecte ton corps, c'est ton seul foyer.","⚡ Dans 10 minutes, tu seras fière d'avoir résisté !","⚡ C'est juste une pensée, pas un ordre. Tu n'as pas à lui obéir.","⚡ Attends 5 min : si tu n'as pas faim d'une pomme, tu n'as pas faim.","⚡ Qui commande ici : toi ou ton estomac ? Montre qui est le patron !","⚡ Tu as tenu des heures debout au musée : ne gâche pas ta force devant une vitrine !","⚡ Le sucre calme l'émotion 30 secondes, mais te laisse fatiguée toute la soirée.","⚡ Ce gâteau aura exactement le même goût que la dernière fois : aucune surprise.","⚡ Ne récompense pas ta fatigue avec un poison qui va t'épuiser encore plus.","⚡ Ton futur toi de demain matin te remercie déjà de ne pas avoir cédé ce soir !","⚡ Une envie de sucre est comme une vague : elle monte fort, puis retombe.","⚡ Tu n'as pas besoin de manger ton stress : respire un grand coup et laisse-le passer.","⚡ Chaque fois que tu passes devant la boulangerie sans entrer, tu deviens plus libre.","⚡ Le vrai réconfort, c'est d'être fière de toi ce soir en te couchant.","⚡ Boire un grand verre d'eau maintenant éteint 80 % des fausses envies de sucre."];
-const PROTO=[{t:"1/3 • MOUVEMENT",x:"🚶‍♀️ DEMI-TOUR ! Éloigne-toi de la nourriture.",v:"Stop ! Fais demi-tour immédiatement et éloigne-toi de la vitrine."},{t:"2/3 • CHOC FROID",x:"🧊 Eau fraîche ou pastille menthe forte.",v:"Bien joué. Bois une gorgée d'eau fraîche ou prends un chewing-gum menthe."},{t:"3/3 • RESPIRATION",x:"🌬️ Inspire 4s, bloque 4s, expire 4s (5 fois).",v:"Tu reprends le contrôle. Inspire profondément par le nez 4 secondes et souffle lentement."}];
-const MUS=[{x:"1️⃣ AVANT DE SORTIR : Eau + collation au vestiaire !",v:"Avant de sortir du musée, bois un verre d'eau et mange ta collation maintenant."},{x:"2️⃣ SUR LE TRAJET : Menthe forte, musique et évite les vitrines !",v:"Tu es sur le trajet. Mets un chewing-gum menthe en bouche et passe tout droit devant les boulangeries."},{x:"3️⃣ CHEZ TOI : Tisane chaude et félicite-toi !",v:"Tu y es presque. Garde les yeux loin des vitrines. Tu es plus forte que cette envie."}];
-const CIN=["🍿 Passe vite devant le comptoir !","🎒 Eau pétillante + amandes dans ton sac.","🍫 2 carrés chocolat noir 85 % à laisser fondre.","🫧 Chewing-gum menthe pendant les pubs."];
-const CRQ=["🍵 Bois un grand verre d'eau puis prépare une tisane chaude sans sucre.","🧘‍♀️ Fais 2 minutes d'étirements doux dans ton salon.","🪥 Va te brosser les dents maintenant pour stopper l'envie d'en reprendre.","🛌 Pas de culpabilité : bois un verre d'eau et va te coucher tôt."];
-const D=[{n:"20 Squats",t:60},{n:"30s Gainage",t:30},{n:"15 Pompes",t:60},{n:"30 Jumping Jacks",t:45},{n:"20 Fentes",t:60},{n:"40s Chaise",t:40}];
-const S=["15m Tapis + Presse","10m Rameur + Tirage","20m Vélo + Fentes"];
-const C=["ROUGE 🔴","BLEU 🔵","VERT 🟢","JAUNE 🟡"];
-const Q=[{q:"Sucres dans 1 soda ?",c:["3","7","12"],b:1,g:"15 Fentes"},{q:"Durée envie sucre ?",c:["3-5 min","1h","Tout le soir"],b:0,g:"30s Gainage"},{q:"Boisson coupe-faim ?",c:["Verre d'eau","Jus","Sirop"],b:0,g:"25 Jumping Jacks"},{q:"Fruit moins sucré ?",c:["Banane","Framboise","Raisin"],b:1,g:"30 Genoux"}];
-const CT=["« Cela semble impossible jusqu'à ce qu'on le fasse. » - Mandela","« Se relever à chaque chute est la vraie gloire. » - Confucius","« Un voyage de mille lieues commence par un pas. » - Lao Tseu"];
-const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlète","👑 Maître","💎 Diamant","🚀 Invincible","⚡ Phénix","🌟 Légende","🦁 Lion","🏔️ Sommet","🌌 Infini"];
-</script><script>function gC(){cr++;sr=0;localStorage.setItem('cr',cr);localStorage.setItem('sr',0);up();let s=nw.getHours()>=20||nw.getHours()<7;sh(s?"🌙 RATTRAPAGE SOIR":"🤍 RATTRAPAGE",s?pk(CRQ,'q_crq'):"Marche 15 min doucement.");if(s){$('tm').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#334155;margin-bottom:6px" onclick="gC()">🔄 Autre idée soirée</button>`;$('zq').style.display='block';}else{mc=15;tm(900);}}
-function gr(){sh("🎰 ROULETTE","...");$('bo').style.display='none';let k=0,ch=pk(D,'q_d');iv=setInterval(()=>{const d=D[Math.floor(Math.random()*D.length)];$('tx').innerText=d.n;if(++k>15){clearInterval(iv);$('tx').innerText=ch.n;$('bo').style.display='block';tm(ch.t);}},90);}
-function gc(){sh("🎨 CHASSE","5 trucs "+pk(C,'q_c'));mc=5;tm(300);}
-function gk(){sc=0;const g=pk(D,'q_d');sh("🍬 ÉCRASE !","Tape 10s !");$('zs').style.display='block';$('sc').innerText=0;$('bo').style.display='none';let r=10;$('tm').innerText="00:10";iv=setInterval(()=>{r--;$('tm').innerText="00:0"+r;if(r<=0){clearInterval(iv);$('zs').style.display='none';$('tx').innerText="Score "+sc+" ! Gage : "+g.n;$('bo').style.display='block';}},1000);}
-function tp(){$('sc').innerText=++sc;}
-function gq(){const x=pk(Q,'q_q');sh("🧠 QUIZ",x.q);$('tm').style.display='none';$('bo').style.display='none';$('zq').innerHTML=x.c.map((o,i)=>`<button class="btn w" style="background:#334155;margin-top:4px" onclick="aq(${i===x.b},'${x.g}')">${o}</button>`).join('');$('zq').style.display='block';}
-function aq(ok,g){$('zq').style.display='none';if(ok){$('tg').innerText="✅ JUSTE !";$('tx').innerText="Pas de sport ! +1 victoire";$('bo').style.display='block';$('bn').style.display='none';}else{$('tg').innerText="❌ RATÉ :";$('tx').innerText=g;$('tm').style.display='block';$('bo').style.display='block';tm(45);}}
-function gp(){sh("🌬️ RESPIRATION","Inspire 4s • Expire 4s");tm(60);}
-function wn(){v+=pt;m+=mc;clm+=clC;if(isSt){st++;localStorage.setItem('st',st);}localStorage.setItem('v',v);localStorage.setItem('m',m);localStorage.setItem('clm',clm);mD();up();bk();$('bo').innerText="C'est fait ! 💪";$('ct').innerText="🤍 "+pk(CT,'q_ct');$('ct').style.display='block';}
-function bk(){clearInterval(iv);if('speechSynthesis' in window)speechSynthesis.cancel();$('bo').innerText="C'est fait ! 💪";$('cd').style.display='none';tb(ctb);}
-function shr(){if(navigator.share)navigator.share({title:'SOS Sucre',url:location.href});else alert(location.href);}
-function rst(){if(confirm("Remettre à zéro ?")){localStorage.clear();location.reload();}}
-</script>
-</body>
-</html>
