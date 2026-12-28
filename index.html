@@ -116,4 +116,4 @@ function gPhr(){sh("⚡ PHRASE CHOC (25)",pk(PH,'q_ph'));$('tm').style.display='
 function gMus(s){let i=s||0;sh("🚪 SORTIE MUSÉE • "+(i+1)+"/3",MUS[i].x);pt=2;$('tm').style.display='none';let b=`<button class="btn w" style="background:#0d9488;margin-bottom:6px" onclick="spk(MUS[${i}].v)">🗣️ Coach Vocal Trajet</button>`;if(i<2){b+=`<button class="btn w" style="background:#334155;margin-bottom:6px" onclick="gMus(${i+1})">➡️ Étape suivante</button>`;}else{isSt=1;$('bo').innerText="🏠 BIEN RENTRÉE ! (+2 pts)";}$('zq').innerHTML=b;$('zq').style.display='block';}
 function gCin(){sh("🍿 MODE CINÉ (+2)",pk(CIN,'q_cin'));pt=2;$('tm').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#7c3aed;margin-bottom:6px" onclick="gCin()">🔄 Autre astuce</button>`;$('zq').style.display='block';}
 function gs(){sh("🏋️ SALLE DE SPORT",pk(S,'q_s'));pt=3;tm(1800);}
-function gm(x){sh("MARCHE",x+" min");mc=x;tm(x*60);}
+function gm(x){sh("MARCHE",x+" min");mc=x;tm(x*60);}</script></body></html>
