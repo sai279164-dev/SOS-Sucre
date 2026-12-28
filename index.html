@@ -84,7 +84,7 @@ const BD=["🌱 Débutant","🔥 Anti-Fringale","🚶 Marcheur","🏋️ Athlèt
 </script>
 <script>
 function pk(a,k){let q=JSON.parse(localStorage.getItem(k)||'[]');if(!q.length)q=a.map((_,i)=>i).sort(()=>Math.random()-.5);let x=q.pop();localStorage.setItem(k,JSON.stringify(q));return a[x];}
-function spk(t){if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.95;speechSynthesis.speak(u);}}
+function spk(t){try{if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.95;speechSynthesis.speak(u);}}catch(e){}}
 let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,clm=+localStorage.getItem('clm')||0,sr=+localStorage.getItem('sr')||0,rc=+localStorage.getItem('rc')||0,st=+localStorage.getItem('st')||0,cr=+localStorage.getItem('cr')||0,ea=+localStorage.getItem('ea')||0,wk=+localStorage.getItem('wk')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),kl=JSON.parse(localStorage.getItem('kl')||'[]'),mc=0,clC=0,pt=1,iv,sc=0,ctb=1,isSt=0;
 if(localStorage.getItem('ld')!==dt){td.forEach(t=>t.d=0);ea=0;kl=[];localStorage.setItem('ea',0);localStorage.setItem('kl','[]');localStorage.removeItem('hm');localStorage.removeItem('sl');localStorage.setItem('ld',dt);}
 let hr=nw.getHours(),mn=nw.getMinutes(),tmN=hr*60+mn;
@@ -112,7 +112,7 @@ function rT(){$('tl').innerHTML=td.map((t,i)=>`<li><span class="${t.d?'dn':''}" 
 function at(){if($('ti').value.trim()){td.push({t:$('ti').value.trim(),d:0});$('ti').value="";rT();}}
 function tT(i){td[i].d=!td[i].d;if(td[i].d){v++;localStorage.setItem('v',v);mD();up();$('ct').innerText="🤍 "+pk(CT,'q_ct');$('ct').style.display='block';}rT();}
 function dT(i){td.splice(i,1);rT();}
-function sh(g,x){clearInterval(iv);if('speechSynthesis' in window)speechSynthesis.cancel();mc=0;clC=0;pt=1;isSt=0;$('ct').style.display='none';document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('cd').style.display='block';$('zs').style.display='none';$('zq').style.display='none';$('tm').style.display='block';$('bo').style.display='block';$('bn').style.display='block';$('tg').innerText=g;$('tx').innerText=x;}
+function sh(g,x){clearInterval(iv);try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}mc=0;clC=0;pt=1;isSt=0;$('ct').style.display='none';document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));$('cd').style.display='block';$('zs').style.display='none';$('zq').style.display='none';$('tm').style.display='block';$('bo').style.display='block';$('bn').style.display='block';$('tg').innerText=g;$('tx').innerText=x;}
 function tm(s){let r=s,f=()=>{$('tm').innerText=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');};f();iv=setInterval(()=>{if(--r<=0)clearInterval(iv);f();},1000);}
 function gd(s){let i=s||0;if(navigator.vibrate)navigator.vibrate(100);sh("🤫 ANTI-COMPULSION • "+PROTO[i].t,PROTO[i].x);$('tm').style.display='none';let b=`<button class="btn w" style="background:#334155;margin-bottom:6px" onclick="spk(PROTO[${i}].v)">🔊 Coach Vocal</button>`;if(i<2){$('bo').style.display='none';b+=`<button class="btn w" style="background:#ef4444;padding:12px" onclick="gd(${i+1})">✅ ÉTAPE SUIVANTE ➡️</button>`;}else{pt=2;isSt=1;$('bo').innerText="🛡️ STOPPÉE ! (+2 pts)";}$('zq').innerHTML=b;$('zq').style.display='block';}
 function gRec(){sh("💆‍♀️ RÉCUPÉRATION & ÉTIREMENTS",pk(REC,'q_rec'));$('tm').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#0d9488;margin-bottom:6px" onclick="gRec()">🔄 Autre exercice détente</button>`;$('zq').style.display='block';}
@@ -124,7 +124,3 @@ function gDef(){sh("🏆 DÉFI 3 JOURS",pk(DEF,'q_def'));pt=3;$('tm').style.disp
 function gDec(){sh("🔍 SUCRES CACHÉS",pk(DEC,'q_dec'));$('tm').style.display='none';$('bo').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#b45309;margin-bottom:6px" onclick="gDec()">🔄 Autre aliment</button>`;$('zq').style.display='block';}
 function gClm(){sh("🧘‍♀️ PAUSE CALME","Lecture, étirements ou musique.");clC=10;tm(600);}
 function gAlt(){sh("🔄 ALTERNATIVE",pk(ALT,'q_alt'));$('tm').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#0f766e;margin-bottom:6px" onclick="gAlt()">🔄 Autre envie</button>`;$('zq').style.display='block';}
-function gSal(){sh("🏛️ EN SALLE",pk(SAL,'q_sal'));$('tm').style.display='none';$('zq').innerHTML=`<button class="btn w" style="background:#475569;margin-bottom:6px" onclick="gSal()">🔄 Autre exercice</button>`;$('zq').style.display='block';}
-</script>
-</body>
-</html>
