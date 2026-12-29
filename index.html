@@ -90,7 +90,8 @@ function pk(a,k){let q=JSON.parse(localStorage.getItem(k)||'[]');if(!q.length)q=
 function spk(t){try{if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.95;speechSynthesis.speak(u);}}catch(e){}}
 let v=+localStorage.getItem('v')||0,m=+localStorage.getItem('m')||0,clm=+localStorage.getItem('clm')||0,sr=+localStorage.getItem('sr')||0,rc=+localStorage.getItem('rc')||0,st=+localStorage.getItem('st')||0,cr=+localStorage.getItem('cr')||0,ea=+localStorage.getItem('ea')||0,wk=+localStorage.getItem('wk')||0,td=JSON.parse(localStorage.getItem('td')||'[]'),cal=JSON.parse(localStorage.getItem('cal')||'[]'),kl=JSON.parse(localStorage.getItem('kl')||'[]'),mc=0,clC=0,pt=1,iv,sc=0,ctb=1,isSt=0;
 if(localStorage.getItem('ld')!==dt){td.forEach(t=>t.d=0);ea=0;kl=[];localStorage.setItem('ea',0);localStorage.setItem('kl','[]');localStorage.removeItem('hm');localStorage.removeItem('sl');localStorage.setItem('ld',dt);}
-let hr=nw.getHours(),mn=nw.getMinutes(),tmN=hr*60+mn;
+let hr=nw.getHours(),mn=nw.getMinutes(),tmN=hr*60+mn;${p?' '+p:''} ! Prête à résister ? 💪`:hr<18?`🌤️ Bon après-midi${p?' '+p:''} ! Garde le cap 🍏`:`🌙 Bonsoir${p?' '+p:''} ! Félicite-toi 🌟`)+" (✏️)";}uBj();
+function sNm(){sh("👤 MON PRÉNOM","Entre ton prénom :");$('tm').style.display='none';$('bo').style.display='none';$('zq').innerHTML=`<input id="prI" placeholder="Ton prénom..." value="${localStorage.getItem('pr')||''}" 
 if(tmN>=990&&tmN<=1110){$('rad').innerText="⏰ Heure critique sortie musée : bois ton eau et mange ta collation maintenant !";$('rad').style.display='block';}
 else if(tmN>=1230){$('rad').innerText="🌙 Heure critique soirée : prépare ta tisane chaude sans sucre !";$('rad').style.display='block';}
 function tWk(){wk=wk?0:1;localStorage.setItem('wk',wk);up();}
